@@ -1755,24 +1755,20 @@
     // exactly like the admin password. Real enforcement lives in the
     // backend once a firm is on a paid plan.
         const PILOT_CODE = 'STATUTE-PILOT-2027';
-    function getPilotFirm() { return localStorage.getItem('statute_pilot') || ''; }
-    function isPilot() { return !!getPilotFirm(); }
+    function isPilot() { return !!localStorage.getItem('statute_pilot'); }
     function activatePilot(code) {
-      const firm = PILOT_CODES[(code || '').trim().toUpperCase()];
-      if (!firm) return '';
-      localStorage.setItem('statute_pilot', firm);
-      return firm;
+      if ((code || '').trim().toUpperCase() !== PILOT_CODE) return false;
+      localStorage.setItem('statute_pilot', '1');
+      return true;
     }
     function applyPilotUI() {
-      const firm = getPilotFirm();
       const counter = document.getElementById('trialCounter');
-      if (firm && counter) counter.textContent = 'Pilot access — ' + firm + ' · unlimited certificates';
+      if (counter) counter.textContent = 'Pilot access · unlimited certificates';
     }
     function submitPilotCode() {
       const input = document.getElementById('pilotCodeInput');
       const err = document.getElementById('pilotCodeError');
-      const firm = activatePilot(input.value);
-      if (!firm) { err.style.display = 'block'; return; }
+      if (!activatePilot(input.value)) { err.style.display = 'block'; return; }
       err.style.display = 'none';
       document.getElementById('trialWall').style.display = 'none';
       document.getElementById('downloadBtn').style.display = '';
