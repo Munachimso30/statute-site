@@ -1743,10 +1743,59 @@
       }
     }
 
+    // ── Pilot access ─────────────────────────────────────────────
+    // Each design-partner firm gets its own code. A firm enters its code
+    // (or opens its pilot link) and the 3-certificate trial limit is lifted
+    // for that browser. This is a trial gate, not security: the codes are
+    // visible in page source, exactly like the admin password. Real
+    // enforcement lives in the backend once a firm is on a paid plan.
+    const PILOT_CODES = {
+      'BARNETTS-PILOT-2027': 'Barnetts',
+      'MCCLUSKEY-PILOT-2027': 'McCluskey Browne',
+      'MACKINTOSH-PILOT-2027': 'Mackintosh & Wylie',
+      'DOUGLAS-PILOT-2027': 'Douglas Wright',
+      'FRAZER-PILOT-2027': 'Frazer Coogans',
+      'LOCKHARTS-PILOT-2027': 'Lockharts Law',
+      'MCLENNAN-PILOT-2027': 'McLennan Adam Davis',
+      'TAYLOR-PILOT-2027': 'Taylor & Henderson',
+      'AUSTIN-PILOT-2027': 'Austin Kelly & Co'
+    };
+    function getPilotFirm() { return localStorage.getItem('statute_pilot') || ''; }
+    function isPilot() { return !!getPilotFirm(); }
+    function activatePilot(code) {
+      const firm = PILOT_CODES[(code || '').trim().toUpperCase()];
+      if (!firm) return '';
+      localStorage.setItem('statute_pilot', firm);
+      return firm;
+    }
+    function applyPilotUI() {
+      const firm = getPilotFirm();
+      const counter = document.getElementById('trialCounter');
+      if (firm && counter) counter.textContent = 'Pilot access — ' + firm + ' · unlimited certificates';
+    }
+    function submitPilotCode() {
+      const input = document.getElementById('pilotCodeInput');
+      const err = document.getElementById('pilotCodeError');
+      const firm = activatePilot(input.value);
+      if (!firm) { err.style.display = 'block'; return; }
+      err.style.display = 'none';
+      document.getElementById('trialWall').style.display = 'none';
+      document.getElementById('downloadBtn').style.display = '';
+      applyPilotUI();
+    }
+
     // ── Init — run on page load ───────────────────────────────────
 
     (function init() {
       renderHistory();
+
+      // Pilot link (?pilot=CODE) lifts the 3-certificate limit for this browser.
+      const pilotParam = new URLSearchParams(window.location.search).get('pilot');
+      if (pilotParam) {
+        activatePilot(pilotParam);
+        history.replaceState(null, '', window.location.pathname);
+      }
+      if (isPilot()) { applyPilotUI(); return; }
 
       // Show trial counter if downloads have been used
       const used = parseInt(localStorage.getItem('statute_trial_count') || '0');
