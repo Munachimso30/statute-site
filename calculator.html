@@ -703,6 +703,12 @@
         <div class="trial-wall-title">✦ &nbsp; Free Trial Complete</div>
         <div class="trial-wall-sub">You've used your 3 free Statute certificates. To continue generating certificates, contact us for Professional access — from £149 per transaction.</div>
         <a href="/contact" class="trial-wall-btn">Contact the Team →</a>
+        <div style="margin-top:18px;border-top        :1px solid rgba(201,168,76,0.2);padding-top:16px;">
+                    <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(201,168,76,0.7);margin-bottom:8px;">Design partner? Enter your pilot code</div>
+                    <input type="text" id="pilotCodeInput" placeholder="e.g. BARNETTS-PILOT-2027" style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);color:#f2ede4;font-family:'Georgia',serif;font-size:14px;padding:11px 14px;outline:none;margin-bottom:10px;"/>
+                    <button class="trial-wall-btn" onclick="submitPilotCode()" style="width:100%;">Unlock Pilot Access →</button>
+                    <div id="pilotCodeError" style="font-size:12px;color:#e07070;margin-top:10px;display:none;">That code wasn't recognised. Check it and try again.</div>
+        </div>
       </div>
       <div class="trial-counter" id="trialCounter"></div>
     </div>
