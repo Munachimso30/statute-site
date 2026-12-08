@@ -1597,17 +1597,21 @@
       existing.push({ ref: refNum, date: dateStr + ' ' + timeStr, units, price, section59, lbtt: lbttNum, ads: adsNum, total: totalNum, saving: savingNum, rateBand: document.getElementById('rateBand').textContent, buyerName: document.getElementById('buyerName').value || '' });
       localStorage.setItem('statute_certificates', JSON.stringify(existing));
 
-      // ── Increment trial counter and update UI ─────────────────
-      const newCount = used + 1;
-      localStorage.setItem('statute_trial_count', newCount);
-      const remaining = TRIAL_LIMIT - newCount;
-      if (remaining <= 0) {
-        document.getElementById('downloadBtn').style.display = 'none';
-        document.getElementById('trialWall').style.display = 'block';
-        document.getElementById('trialCounter').textContent = '';
+      // ── Increment trial counter and update UI (pilots are exempt) ──
+      if (isPilot()) {
+        applyPilotUI();
       } else {
-        document.getElementById('trialCounter').textContent =
-          remaining + ' free certificate' + (remaining === 1 ? '' : 's') + ' remaining in your trial';
+        const newCount = used + 1;
+        localStorage.setItem('statute_trial_count', newCount);
+        const remaining = TRIAL_LIMIT - newCount;
+        if (remaining <= 0) {
+          document.getElementById('downloadBtn').style.display = 'none';
+          document.getElementById('trialWall').style.display = 'block';
+          document.getElementById('trialCounter').textContent = '';
+        } else {
+          document.getElementById('trialCounter').textContent =
+            remaining + ' free certificate' + (remaining === 1 ? '' : 's') + ' remaining in your trial';
+        }
       }
 
       // ── Refresh transaction history ───────────────────────────
