@@ -13,7 +13,7 @@
       --navy-3: #162844;
       --gold: #c9a84c;
       --cream: #f2ede4;
-      --muted: rgba(242,237,228,0.45);
+      --muted: rgba(242,237,228,0.72);
       --border: rgba(201,168,76,0.2);
     }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -38,7 +38,7 @@
 
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
     .stat-box { background: var(--navy-2); padding: 32px; }
-    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+    .stat-num { font-family: 'DM Sans', sans-serif; font-size: 40px; font-weight: 500; color: var(--gold); line-height: 1; margin-bottom: 8px; }
     .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
 
     .mission { position: relative; z-index: 1; padding: 100px 60px; max-width: 900px; margin: 0 auto; }
@@ -90,7 +90,9 @@
 
     @media(max-width: 768px) {
       nav { padding: 20px 24px; }
-      .nav-links { display: none; }
+      .nav-links { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-link { font-size: 10px; letter-spacing: 0.08em; }
+      .nav-cta { display: none; }
       .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; gap: 40px; }
       .values { grid-template-columns: 1fr; padding: 0 24px 60px; }
       .mission, .founder, .roadmap, .cta-sect { padding: 60px 24px; }

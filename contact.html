@@ -12,7 +12,7 @@
       --navy-2: #0f1e35;
       --gold: #c9a84c;
       --cream: #f2ede4;
-      --muted: rgba(242,237,228,0.45);
+      --muted: rgba(242,237,228,0.72);
       --border: rgba(201,168,76,0.2);
     }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -287,7 +287,9 @@
     /* MOBILE */
     @media(max-width: 768px) {
       nav { padding: 20px 24px; }
-      .nav-links { display: none; }
+      .nav-links { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-link { font-size: 10px; letter-spacing: 0.08em; }
+      .nav-cta { display: none; }
       .hero { padding: 120px 24px 60px; }
       .contact-grid { grid-template-columns: 1fr; padding: 0 24px; margin: 40px auto; }
       .contact-info { padding: 0 0 40px 0; border-right: none; border-bottom: 1px solid var(--border); }

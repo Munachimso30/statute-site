@@ -14,7 +14,7 @@
       --gold: #c9a84c;
       --gold-2: #e2c27a;
       --cream: #f2ede4;
-      --muted: rgba(242,237,228,0.45);
+      --muted: rgba(242,237,228,0.72);
       --border: rgba(201,168,76,0.2);
     }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -46,7 +46,7 @@
 
     .price-tier { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
     .price-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: #fff; margin-bottom: 24px; }
-    .price-amount { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; color: #fff; line-height: 1; margin-bottom: 4px; }
+    .price-amount { font-family: 'DM Sans', sans-serif; font-size: 52px; font-weight: 500; color: #fff; line-height: 1; margin-bottom: 4px; }
     .price-amount sup { font-size: 20px; vertical-align: super; color: var(--gold); }
     .price-period { font-size: 12px; color: var(--muted); margin-bottom: 32px; }
     .price-divider { height: 1px; background: var(--border); margin-bottom: 28px; }
@@ -74,7 +74,9 @@
 
     @media(max-width: 768px) {
       nav { padding: 20px 24px; }
-      .nav-links { display: none; }
+      .nav-links { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-link { font-size: 10px; letter-spacing: 0.08em; }
+      .nav-cta { display: none; }
       .hero { padding: 120px 24px 60px; }
       .pricing-section { padding: 60px 24px; }
       .pricing-grid { grid-template-columns: 1fr; }
@@ -140,8 +142,8 @@
           <div class="price-feat">Lease NPV & Green Freeport engine</div>
           <div class="price-feat">Risk dashboard & flagging</div>
           <div class="price-feat">Priority support</div>
-          <div class="price-feat" style="opacity:0.5;">Linked transaction detection <span style="font-size:9px;color:#c9a84c;letter-spacing:0.1em;margin-left:4px;">COMING SOON</span></div>
-          <div class="price-feat" style="opacity:0.5;">Document automation <span style="font-size:9px;color:#c9a84c;letter-spacing:0.1em;margin-left:4px;">COMING SOON</span></div>
+          <div class="price-feat" style="opacity:0.5;">Linked transaction detection <span style="font-size:9px;color:#c9a84c;letter-spacing:0.1em;margin-left:4px;">COMING SOON &middot; NOT INCLUDED YET</span></div>
+          <div class="price-feat" style="opacity:0.5;">Document automation <span style="font-size:9px;color:#c9a84c;letter-spacing:0.1em;margin-left:4px;">COMING SOON &middot; NOT INCLUDED YET</span></div>
           <div class="price-feat dim">API access</div>
         </div>
         <a href="/contact" class="btn-gold">Start Free Trial</a>
@@ -157,8 +159,8 @@
           <div class="price-feat">Everything in Professional</div>
           <div class="price-feat">Unlimited seats</div>
           <div class="price-feat">Full API access</div>
-          <div class="price-feat" style="opacity:0.5;">AI document extraction <span style="font-size:9px;color:#c9a84c;letter-spacing:0.1em;margin-left:4px;">COMING SOON</span></div>
-          <div class="price-feat" style="opacity:0.5;">Lender certificate integration <span style="font-size:9px;color:#c9a84c;letter-spacing:0.1em;margin-left:4px;">COMING SOON</span></div>
+          <div class="price-feat" style="opacity:0.5;">AI document extraction <span style="font-size:9px;color:#c9a84c;letter-spacing:0.1em;margin-left:4px;">COMING SOON &middot; NOT INCLUDED YET</span></div>
+          <div class="price-feat" style="opacity:0.5;">Lender certificate integration <span style="font-size:9px;color:#c9a84c;letter-spacing:0.1em;margin-left:4px;">COMING SOON &middot; NOT INCLUDED YET</span></div>
           <div class="price-feat">White-label option</div>
           <div class="price-feat">Dedicated account manager</div>
           <div class="price-feat">SLA guarantee</div>
