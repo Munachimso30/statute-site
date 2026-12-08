@@ -1254,7 +1254,7 @@
       }
       const TRIAL_LIMIT = 3;
       const used = parseInt(localStorage.getItem('statute_trial_count') || '0');
-      if (used >= TRIAL_LIMIT) {
+      if (!isPilot() && used >= TRIAL_LIMIT) {
         document.getElementById('trialWall').style.display = 'block';
         document.getElementById('downloadBtn').style.display = 'none';
         return;
